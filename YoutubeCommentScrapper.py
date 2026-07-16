@@ -6,11 +6,9 @@ from googleapiclient.discovery import build
 from googleapiclient.errors import HttpError
 
 try:
-    from config import API_KEY as CONFIG_KEY
-except:
-    CONFIG_KEY = None
-
-API_KEY = st.secrets.get("API_KEY")
+    from config import API_KEY
+except ImportError:
+    raise RuntimeError("API key missing in config.py")
 
 if not API_KEY:
     raise RuntimeError("API key missing in config.py or secrets.")
